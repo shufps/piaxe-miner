@@ -1,9 +1,14 @@
-debug_bm1366: true
+debug_bm1366: false
 verify_solo: false
-miner: qaxe+
+miner: qaxe
 
 # maybe doesn't work with all pools
-suggest_difficulty: 2048
+#suggest_difficulty: 2048
+
+clioptions:
+  url: stratum+tcp://de.kano.is:3333
+  username: flowsolve.workerui
+  password: X
 
 piaxe:
   name: PiAxe
@@ -17,7 +22,7 @@ piaxe:
   pwm_duty_cycle: 80
   lm75_address: 0x48
   extranonce2_interval: 1.5
-  serial_port: "/dev/ttyS0"
+  serial_port: /dev/ttyS0
 
 bitcrane:
   name: BitCrane
@@ -31,20 +36,10 @@ qaxe:
   chips: 4
   fan_speed_1: 1.0
   fan_speed_2: 1.0
-  asic_frequency: 485
+  asic_frequency: 450
   extranonce2_interval: 1.9
-  serial_port_asic: "/dev/ttyACM0"
-  serial_port_ctrl: "/dev/ttyACM1"
-
-qaxe+:
-  name: QAxe+
-  chips: 4
-  fan_speed_1: 1.0
-  fan_speed_2: 1.0
-  asic_frequency: 490
-  extranonce2_interval: 1.5
-  serial_port_asic: "/dev/ttyACM0"
-  serial_port_ctrl: "/dev/ttyACM1"
+  serial_port_asic: /dev/ttyACM0
+  serial_port_ctrl: /dev/ttyACM1
 
 flex4axe:
   name: Flex4Axe
@@ -52,8 +47,8 @@ flex4axe:
   fan_speed_1: 1.0
   asic_frequency: 480
   extranonce2_interval: 1.9
-  serial_port_asic: "/dev/ttyACM0"
-  serial_port_ctrl: "/dev/ttyACM1"
+  serial_port_asic: /dev/ttyACM0
+  serial_port_ctrl: /dev/ttyACM1
 
 0xaxe:
   name: 0xAxe
@@ -61,8 +56,8 @@ flex4axe:
   fan_speed_1: 1.0
   asic_frequency: 480
   extranonce2_interval: 1.9
-  serial_port_asic: "/dev/ttyACM0"
-  serial_port_ctrl: "/dev/ttyACM1"
+  serial_port_asic: /dev/ttyACM0
+  serial_port_ctrl: /dev/ttyACM1
 
 alerter:
   enabled: false
@@ -72,9 +67,8 @@ alerter:
   name: Piaxe1
   retrigger_time: 3600
 
-
 influx:
-  enabled: true
+  enabled: false
   host: localhost
   port: 8086
   token: f37fh783hf8hq
@@ -95,4 +89,3 @@ rest_api:
   enabled: false
   host: 127.0.0.1
   port: 5000
-
