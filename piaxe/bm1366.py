@@ -273,7 +273,14 @@ class BM1366:
         return chip_counter
 
 
+    def clear_serial_buffer(self):
+        while True:
+            data = self.serial_rx_func(11, 5000)
+            if data is None:
+                return
+
     def send_init(self, frequency, expected, chips_enabled = None):
+        self.clear_serial_buffer()
         self.send(TYPE_CMD | GROUP_ALL | CMD_WRITE, [0x00, 0xA4, 0x90, 0x00, 0xFF, 0xFF])
         self.send(TYPE_CMD | GROUP_ALL | CMD_WRITE, [0x00, 0xA4, 0x90, 0x00, 0xFF, 0xFF])
         self.send(TYPE_CMD | GROUP_ALL | CMD_WRITE, [0x00, 0xA4, 0x90, 0x00, 0xFF, 0xFF])
